@@ -1,0 +1,2 @@
+from .relational_gcn import RelationalGCN
+from .recurrent_relational_gcn import RecurrentRelationalGCN
