@@ -1,5 +1,4 @@
-# Paper Title
-
+# Do Graph Neural Networks Learn Generalizable Algorithms for Clustering Graphs?
 Experiments for clustering graphs with graph neural networks.
 
 ## Installation
