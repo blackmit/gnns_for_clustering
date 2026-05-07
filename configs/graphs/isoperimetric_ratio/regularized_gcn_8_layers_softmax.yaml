@@ -1,0 +1,39 @@
+name: Regularized-GCN-8-Layers
+network:
+  type: GCN
+  name: Regularized-GCN-8-Layers
+  in_channels: 8
+  hidden_channels: 16
+  out_channels: 2
+  num_layers: 8
+  use_normalization: True
+  use_centering: True
+probe:
+  type: Linear
+  in_channels: 32
+  out_channels: 2
+evaluation_loss:
+  Modularity: -1 
+  CollapseRegularization: 1
+  IsoperimetricRatio: 1 
+validation_loss:
+  IsoperimetricRatio: 1 
+loss:
+  IsoperimetricRatio: 1 
+  CollapseRegularization: 1
+train:
+  load_model: False
+  save_model: True
+  online: True
+  num_epochs: 1000
+  batch_size: 32
+plotting:
+  num_samples: 8
+train_probe:
+  num_epochs: 500
+wandb:
+  use: True
+  entity: mitchell-black
+  project: GNN Clustering
+  group: Isoperimetric Ratio
+seed: 0

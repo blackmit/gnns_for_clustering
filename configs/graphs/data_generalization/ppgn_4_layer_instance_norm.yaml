@@ -1,0 +1,50 @@
+name: PPGN-4-Layers-InstanceNorm
+network:
+  type: PPGN
+  name: PPGN-4-Layers-InstanceNorm
+  in_channels: 8
+  hidden_channels: 16
+  out_channels: 2
+  num_layers: 4
+  mlp_depth: 1
+  normalization:
+    type: InstanceNorm
+probe:
+  type: IGN
+  in_channels: 16
+  out_channels: 2
+  hidden_channels: 16
+  num_linear_layers: 1
+loss:
+  Modularity: -1 
+  CollapseRegularization: 1
+validation_loss:
+  Modularity: -1 
+evaluation_loss:
+  Modularity: -1 
+  CollapseRegularization: 1
+  IsoperimetricRatio: 1 
+train:
+  load_model: False
+  save_model: True
+  online: True
+  num_epochs: 1000
+  batch_size: 32
+plotting:
+  num_samples: 8
+train_probe:
+  num_epochs: 500
+features_probe:
+  type: IGN2to0
+  feature_name: adjacency_trace
+  loss: MSELoss
+  in_channels: 16
+  hidden_channels: 16
+  num_linear_layers: 1
+  out_channels: 1
+wandb:
+  use: True
+  entity: mitchell-black
+  project: GNN Clustering
+  group: Data Generalization Experiments
+seed: 0

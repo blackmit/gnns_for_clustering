@@ -1,0 +1,37 @@
+name: VNRGCN-8-Layers
+network:
+  type: VNRGCN
+  name: VNRGCN-8-Layers
+  in_channels: 8
+  hidden_channels: 16
+  out_channels: 2
+  num_layers: 8
+probe:
+  type: Linear
+  in_channels: 16
+  out_channels: 2
+loss:
+  Modularity: -1 
+  CollapseRegularization: 1
+validation_loss:
+  Modularity: -1 
+evaluation_loss:
+  Modularity: -1 
+  CollapseRegularization: 1
+  IsoperimetricRatio: 1 
+train:
+  load_model: False
+  save_model: True
+  online: True
+  num_epochs: 1000
+  batch_size: 32
+plotting:
+  num_samples: 8
+train_probe:
+  num_epochs: 500
+wandb:
+  use: True
+  entity: mitchell-black
+  project: GNN Clustering
+  group: Data Generalization Experiments
+seed: 0

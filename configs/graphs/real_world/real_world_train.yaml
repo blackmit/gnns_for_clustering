@@ -1,0 +1,23 @@
+train_data:
+- type: Cora
+  feature_dimensions: 8
+  feature_type: normal
+- type: PubMed
+  feature_dimensions: 8
+  feature_type: normal
+- type: Amazon-Photo
+  feature_dimensions: 8
+  feature_type: normal
+- type: Coauthor-CS
+  feature_dimensions: 8
+  feature_type: normal
+- type: ibm
+  name: ibm-1
+  index: 01
+  feature_dimensions: 8
+  feature_type: normal
+- type: ibm
+  name: ibm-3
+  index: 03
+  feature_dimensions: 8
+  feature_type: normal

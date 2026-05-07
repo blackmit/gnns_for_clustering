@@ -1,0 +1,21 @@
+train_data:
+- type: ibm
+  index: 01
+  feature_dimensions: 8
+  feature_type: normal
+- type: ibm
+  index: 02
+  feature_dimensions: 8
+  feature_type: normal
+- type: ibm
+  index: 03
+  feature_dimensions: 8
+  feature_type: normal
+- type: ibm
+  index: 04
+  feature_dimensions: 8
+  feature_type: normal
+- type: ibm
+  index: 05
+  feature_dimensions: 8
+  feature_type: normal
